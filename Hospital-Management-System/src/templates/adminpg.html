@@ -1,0 +1,107 @@
+<html>
+<head>{% load static %}
+    <title>Admin Page</title>
+    <link rel="stylesheet" href="{% static 'css/adminpg.css' %}" type="text/css"/>
+    <link rel="stylesheet" href='{% static "css/bootstrap.css" %}' type="text/css"/>
+    <link rel="stylesheet" href='{% static "css/all.css" %}' type="text/css"/>
+    <link rel="stylesheet" href="{% static 'css/pres.css' %}" type="text/css"/>
+    <link rel="shortcut icon" href="{% static 'images/favicon.ico' type='image/x-icon' %}">
+</head>
+<body>
+    <header>
+        <nav class="top-nav">
+            <div class="nav-title">Patient's Details</div>
+            <button class="options-btn" onclick="toggleOptions()">&#9776;</button>
+            <div class="options" id="optionsContainer">
+                <button class="option-btn" onclick="openAppointments()"><a href="{% url 'dataStorage:appointment_operation' %}">Appointments</button></a>
+                <button class="option-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="sidebar">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search..." onload='display()' onkeyup=' filterNames()' onkeyup = "showPatientDetails('{{patient.id}}')">
+            </div><hr/>
+        <ul id="patientList">
+            {% for patient in patients %}
+            <li><button class="patient-btn" onclick="showPatientDetails('{{patient.name}}', '{{patient.id}}')">{{patient.name}}</button></li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="patient-details" id="patientDetails" ></div>
+
+    <div class="card-container" id="cd" style="display: none;">
+        <div class="card" id="cds"  >
+            <h3>Card 1</h3>
+            <button class="view-btn" onclick="openModal('card1')">View</button>
+        </div>
+        <div class="card"  id="cds">
+            <h3>Card 2</h3>
+            <button class="view-btn" onclick="openModal('card2')">View</button>
+        </div>
+        <div class="card"  id="cds">
+            <h3>Card 3</h3>
+            <button class="view-btn" onclick="openModal('card3')">View</button>
+        </div>
+        <div class="card"  id="cds">
+            <h3>Card 4</h3>
+            <button class="view-btn" onclick="openModal('card4')">View</button>
+        </div>
+        <div class="card"  id="cds">
+            <h3>Card 5</h3>
+            <button class="view-btn" onclick="openModal('card5')">View</button>
+        </div>
+        <div class="card"  id="cds">
+            <h3>Card 6</h3>
+            <button class="view-btn" onclick="openModal('card6')">View</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <div class="floating-button">
+        <i class="fas fa-plus" data-toggle="modal" data-target="#prescriptionModal"></i>
+    </div>
+    <!-- Modal -->
+    <div class="modal" id="prescriptionModal" tabindex="-1" role="dialog" aria-labelledby="prescriptionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title" id="prescriptionModalLabel">Doctor's Prescription</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            </div>
+            <div class="modal-body">
+            <div class="prescription-header">
+                <h4>Dr. John Doe</h4>
+                <p>General Physician</p>
+                <p>123 Main Street, City, State, Zip Code</p>
+                <p>Phone: (123) 456-7890</p>
+            </div>
+            <div class="prescription-content" contenteditable="true">
+                Type or paste your text here...
+            </div>
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary">Save Prescription</button>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="{% static 'javascript/adminpg.js' %}"></script>
+    <script type="text/javascript" src='{% static "javascript/jquery.js" %}'></script>
+    <script type="text/javascript" src='{% static "javascript/popper.js" %}'></script>
+    <script type="text/javascript" src='{% static "javascript/bootstrap.js" %}'></script>
+    <script type="text/javascript" src='{% static "javascript/all.js" %}'></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block styles %}
+.social-icon:hover {
+  color: #007bff;
+}
+{% endblock styles %}
+
+{% block content %}
+<div id="carousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="{% static 'images/image1.jpg'%}" class="d-block w-100" alt="Image 1" height="400px">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'images/image2.jpg'%}" class="d-block w-100" alt="Image 2" height="400px">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'images/image3.jpg'%}" class="d-block w-100" alt="Image 3" height="400px">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<div class="card mb-3">
+  <div class="row g-0">
+    <div class="col-8">
+      <div class="card-body" style="margin-top:30px;">
+        <h5 class="card-title">Dr. Nagarjun Rao HT</h5>
+        <h6>Surgical Gastroenterology in Hampankatta</h6>
+        <br>
+        <p class="card-text">
+          Simple surgeon who connects with the patient and treats the patient with care and healing touch , a doctor first , a surgeon second and a laparoscopic and surgical gastroenterologist.With overall 7 years of experience, and has specialised on Surgical Gastroenterology.
+        </p>
+        <p class="card-text" hidden><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+      </div>
+    </div>
+    <div class="col-4">
+      <img style="display:flex; height:250px; margin-left:100px; margin-bottom:20px;" src="{% static 'images/doctor.jpeg'%}" class="mt-4" alt="Dr. Nagarjun Rao HT">
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div class="card-group" >
+  <div class="card">
+    <h5 class="card-header text-center">Qualifications</h5>
+    <div class="card-body">
+      <p class="card-text">
+        <b>FMAS - 2016</b>&nbsp;&nbsp;AMASI
+      </p>
+      <p class="card-text">
+        <b>DNB Surgical Gastroenterology - 2016</b>&nbsp;&nbsp;Yashoda Superspeciality Hospital
+      </p>
+      <p class="card-text">
+        <b>MS SURGERY - 2013</b>&nbsp;&nbsp;Maulana Azad Medical College , Delhi
+      </p>
+      <p class="card-text">
+        <b>MBBS - 2008</b>&nbsp;&nbsp;K S Hegde Medical Academy
+      </p>
+    </div>
+  </div>
+  <div class="card">
+    <h5 class="card-header text-center">Experience</h5>
+    <div class="card-body">
+      <p class="card-text">
+        <b>Consulatant, 2019 - Present</b>&nbsp;&nbsp; Meera Gastro Centre<br>
+      </p>
+      <p class="card-text">
+        <b>Assistant Professor , 2018 - Present</b>&nbsp;&nbsp;Father Muller Medical College<br>
+      </p>
+      <p class="card-text">
+        <b>Assistant Professor , 2017 - 2018</b>&nbsp;&nbsp;Pariyaram Medical College<br>
+      </p>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div class="card">
+  <div class="card-body text-center">
+    <div class="fs-1">Facilities Provided</div>
+  </div>
+</div>
+
+<hr>
+
+<div class="card-group">
+  <div class="card">
+    <img src="{% static 'images/clinicfas.jpeg'%}" class="card-img-top" alt="Card Image 1">
+  </div>
+  <div class="card">
+    <img src="{% static 'images/clinic.jpeg'%}" class="card-img-top" alt="Card Image 1">
+  </div>
+  <div class="card">
+    <img src="{% static 'images/office.jpeg'%}" style="height: 242px;" class="card-img-top" alt="Card Image 1">
+  </div>
+</div>
+
+<hr>
+
+<div class="card-group" id="contact">
+  <div class="card">
+    <h5 class="card-header text-center">Opening Hours</h5>
+    <div class="card-body">
+      <p class="card-text">Sunday: Closed</p>
+      <p class="card-text">Monday - Friday: 8:00 AM - 3:30 PM</p>
+      <p class="card-text">Saturday: 10:30 AM - 5:30 PM</p>
+    </div>
+  </div>
+  <div class="card" id="contact">
+    <h5 class="card-header text-center">Clinic Address</h5>
+    <div class="card-body">
+      
+      <p class="card-text">Phone : 088487 66904</p>
+      <p class="card-text">Meera Gastro Centre , Jayashree Hospital , Near City Centre Mall, KS Rao Road, Mangaluru, Karnataka, India, 575001</p>
+    </div>
+  </div>
+  <!-- <div class="card">
+    <h5 class="card-header text-center">Socials</h5>
+    <div class="card-body">
+      <div class="row social-icon">
+        <span class="col-2"><i class="fab fa-facebook-f"></i></span>
+        <span class="col-10">name@domain.com</span>
+      </div>
+      <div class="row social-icon">
+        <span class="col-2"><i class="fab fa-instagram"></i></span>
+        <span class="col-10">name@domain.com</span>
+      </div>
+      <div class="row social-icon">
+        <span class="col-2"><i class="fab fa-whatsapp"></i></span>
+        <span class="col-10">name@domain.com</span>
+      </div>
+      <div class="row social-icon">
+        <span class="col-2"><i class="fab fa-twitter"></i></span>
+        <span class="col-10">name@domain.com</span>
+      </div>
+    </div>
+  </div> -->
+</div>
+{% endblock content %}
